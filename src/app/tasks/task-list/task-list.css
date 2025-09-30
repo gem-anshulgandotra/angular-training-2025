@@ -1,39 +1,41 @@
+.task-grid {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: repeat(3, 1fr);
+    }
+    @media (max-width: 960px) { .task-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .task-grid { grid-template-columns: 1fr; } }
 
-.task-container {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 20px;
-  padding: 20px;
-  justify-items: center;
-}
+    .task-card {
+      display: flex;
+      flex-direction: column;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      transition: transform 0.2s, box-shadow 0.2s;
+      background: #fff; /* standard card background */
+    }
+    .task-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    mat-card-header { padding-bottom: 0; }
 
 
-.task-card {
-  width: 100%;
-  transition: transform 0.2s, box-shadow 0.2s;
-  cursor: pointer;
-}
+    mat-card-subtitle {
+      font-weight: bold;
+      font-size: 14px;
+    }
 
+    /* Status text colors only */
+    .pending { color: #ff9800; }
+    .in\ progress { color: #2196f3; }
+    .completed { color: #4caf50; }
 
-.task-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
-}
+    mat-card-content { padding-top: 8px; color: #333; font-size: 14px; }
 
+    mat-card-actions { display: flex; justify-content: flex-end; padding: 8px 16px; }
+    mat-icon { color: rgba(0,0,0,0.6); }
+    mat-icon:hover { color: rgba(0,0,0,0.9); cursor: pointer; }
 
-mat-card-title {
-  font-size: 1.2rem;
-  font-weight: 600;
-}
-
-mat-card-content p {
-  color: #555;
-  font-size: 1rem;
-  margin: 0;
-}
-
-mat-card-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 8px;
-}
+    h2 { margin-bottom: 16px; font-weight: 500; }
