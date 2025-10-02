@@ -1,0 +1,12 @@
+<app-header></app-header>
+    <main class="main-content">
+      <mat-toolbar color="primary">
+        <span class="spacer"></span>
+        <button mat-raised-button color="accent" routerLink="/add-task">➕ Add Task</button>
+      </mat-toolbar>
+
+      <div class="container">
+      <router-outlet></router-outlet>
+      </div>
+    </main>
+    <app-footer></app-footer>

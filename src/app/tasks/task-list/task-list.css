@@ -1,0 +1,79 @@
+/* Grid layout for 3 cards per row */
+.task-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 cards per row */
+  gap: 24px;
+  padding: 20px;
+}
+
+/* Responsive breakpoints */
+@media (max-width: 960px) { 
+  .task-grid { grid-template-columns: repeat(2, 1fr); } 
+}
+
+@media (max-width: 600px) { 
+  .task-grid { grid-template-columns: 1fr; } 
+}
+
+/* Card styling */
+.task-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  background: #fff;
+  overflow: hidden;
+}
+
+.task-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+}
+
+/* Header and content */
+mat-card-title {
+  font-weight: 600;
+  font-size: 16px;
+  color: #333;
+}
+
+mat-card-subtitle {
+  font-weight: 500;
+  font-size: 14px;
+  color: #666;
+}
+
+/* Status badges */
+.status {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: capitalize;
+}
+
+.pending { background: #fff3e0; color: #ff9800; }
+.completed { background: #e8f5e9; color: #4caf50; }
+
+/* Card content */
+mat-card-content { 
+  padding-top: 8px; 
+  color: #555; 
+  font-size: 14px; 
+}
+
+/* Actions */
+mat-card-actions { 
+  display: flex; 
+  justify-content: flex-end; 
+  padding: 8px 16px; 
+}
+
+/* Spinner */
+.spinner-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 50px;
+}
