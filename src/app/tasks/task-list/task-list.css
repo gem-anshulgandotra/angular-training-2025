@@ -77,3 +77,36 @@ mat-card-actions {
   justify-content: center;
   margin-top: 50px;
 }
+.task-container {
+  padding: 16px;
+}
+
+.spinner-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 16px;
+}
+
+.search-field {
+  width: 300px;
+}
+
+.status.completed {
+  color: green;
+  font-weight: bold;
+}
+
+.status.pending {
+  color: red;
+  font-weight: bold;
+}
+
+table {
+  width: 100%;
+}
