@@ -9,12 +9,17 @@ import { HttpClient } from '@angular/common/http';
 export class TaskService {
 
   private tasksSubject = new BehaviorSubject<Task[]>([]);
+  tasks$ = this.tasksSubject.asObservable();
   private API_URL = 'https://jsonplaceholder.typicode.com/todos';
 
   constructor(private http: HttpClient) {}
 
   fetchTasks(): Observable<Task[]> {
     return this.http.get<Task[]>(this.API_URL).pipe(
+      map(tasks => {
+        this.tasksSubject.next(tasks); // update BehaviorSubject with fetched tasks
+        return tasks;
+      }),
       catchError(err => {
         console.error(err);
         return throwError(() => err);
@@ -34,6 +39,7 @@ export class TaskService {
   addTask(task: Task) {
   const current = this.tasksSubject.value;
     this.tasksSubject.next([...current, task]);
+    console.log(this.tasksSubject.value)
 
   }
   

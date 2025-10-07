@@ -3,7 +3,7 @@ import { Task } from '../task.model';
 import { MatDialogRef } from '@angular/material/dialog';
 import { FormsModule, NgForm } from '@angular/forms';
 import { TaskService } from '../task-service';
-
+import { Router } from '@angular/router';
 @Component({
   selector: 'app-add-task',
   standalone: false,
@@ -14,17 +14,14 @@ export class AddTask {
 
   task: Task = { title: '', description: '', status: 'Pending' };
 
-  constructor(private taskService: TaskService, @Optional() private dialogRef?: MatDialogRef<AddTask>) {}
+  constructor(private taskService: TaskService,private router: Router) {}
 
   onSubmit(form: NgForm) {
     if (form.valid) {
       this.taskService.addTask({ ...this.task });
-      this.dialogRef?.close();
+      console.log(this.task)
+       this.router.navigate(['/tasks']);
     }
-  }
-
-  onCancel() {
-    this.dialogRef?.close();
   }
 
 }

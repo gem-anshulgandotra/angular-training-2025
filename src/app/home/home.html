@@ -1,0 +1,45 @@
+<!-- Toolbar -->
+<mat-toolbar color="primary" class="app-toolbar">
+  <span class="spacer"></span>
+  <nav class="nav-links">
+    <a mat-button routerLink="/tasks" routerLinkActive="active-link">Tasks</a>
+    <a mat-button routerLink="/add-task" routerLinkActive="active-link">Add Task</a>
+    <a mat-button routerLink="/about" routerLinkActive="active-link">About</a>
+  </nav>
+</mat-toolbar>
+
+<!-- Hero Section -->
+<section class="hero">
+  <h1>Welcome to Task Manager</h1>
+  <p>Manage your tasks efficiently, track progress, and stay organized.</p>
+  <div class="hero-buttons">
+    <button mat-raised-button color="accent" routerLink="/tasks">View Tasks</button>
+    <button mat-raised-button color="primary" routerLink="/add-task">Add Task</button>
+  </div>
+</section>
+
+<!-- Shortcut Cards -->
+<section class="cards-section">
+  <mat-card class="home-card" routerLink="/tasks">
+    <mat-icon>list_alt</mat-icon>
+    <h3>Tasks</h3>
+    <p>See all your tasks and their statuses at a glance.</p>
+  </mat-card>
+
+  <mat-card class="home-card" routerLink="/add-task">
+    <mat-icon>add_circle</mat-icon>
+    <h3>Add Task</h3>
+    <p>Create a new task quickly and easily.</p>
+  </mat-card>
+
+  <mat-card class="home-card" routerLink="/about">
+    <mat-icon>info</mat-icon>
+    <h3>About</h3>
+    <p>Learn more about this application and its features.</p>
+  </mat-card>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <p>&copy; 2025 Task Manager. All rights reserved.</p>
+</footer>

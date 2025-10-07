@@ -1,0 +1,12 @@
+.header-toolbar {
+  display: flex;
+  align-items: center; /* vertically center content */
+}
+.clickable-title {
+  cursor: pointer;   /* show pointer on hover */
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+.spacer {
+  flex: 1 1 auto; /* pushes button to the far right */
+}

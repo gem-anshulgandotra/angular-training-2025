@@ -24,9 +24,17 @@ tasks: Task[] = [];
   constructor(private taskService: TaskService, private snackBar: MatSnackBar,private cd: ChangeDetectorRef) {}
 
   ngOnInit(): void {
+
+    this.taskService.tasks$.subscribe({
+    next: tasks => {
+      this.dataSource.data = tasks.slice(0, 50); // update table
+    },
+  });
+
     this.taskService.fetchTasks().subscribe({
       next: data => {
-        this.dataSource.data = data.slice(0, 10);
+        console.log(data);
+        this.dataSource.data = data;
         this.loading = false;
         this.cd.detectChanges();
 

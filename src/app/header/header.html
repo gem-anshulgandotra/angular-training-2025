@@ -1,3 +1,11 @@
 <mat-toolbar color="primary" class="header-toolbar">
-  <span>Task Manager Pro</span>
+  <!-- Left: Title -->
+  <span routerLink="/home" 
+    class="clickable-title">Task Manager Pro</span>
+
+  <!-- Flex spacer pushes the button to the right -->
+  <span class="spacer"></span>
+
+  <!-- Right: Add Task button -->
+  <button mat-raised-button color="accent" routerLink="/add-task">➕ Add Task</button>
 </mat-toolbar>
